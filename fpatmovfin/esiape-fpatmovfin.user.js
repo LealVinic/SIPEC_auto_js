@@ -1,9 +1,9 @@
 // ==UserScript==
 // @name         eSIAPE - Lancador de rubricas (FPATMOVFIN)
 // @namespace    rh.orgao.fpatmovfin
-// @version      0.1.71
-// @description  Lancamento em lote de movimentacao financeira no eSIAPE a partir de planilha, com simulacao, acompanhamento e relatorio das rubricas nao lancadas
-// @author       RH
+// @version      0.1.78
+// @description  Lancamento automatizado de movimentacao financeira no eSIAPE a partir de planilha, com simulacao, acompanhamento e relatorio das rubricas nao lancadas
+// @author       Vinicius Leal
 // @match        https://esiape.sigepe.gov.br/modsiape/servlet/StartCISPage*
 // @match        https://siape.sigepe.gov.br/modsiape/servlet/StartCISPage*
 // @match        https://homsiape.sigepe.gov.br/modsiape/servlet/StartCISPage*
@@ -17,7 +17,7 @@
 // ==/UserScript==
 
 /* Versao publicada. Gerado por build.js/publicar.js - nao edite este arquivo.
-   Montado em 2026-12-03T03:35:14.698Z a partir de:
+   Montado em 2026-12-04T18:50:59.778Z a partir de:
      contrato-telas.js
      planilha.js
      xlsx.js
@@ -28,7 +28,7 @@
 
 /* A versao fica visivel para o painel (canto do titulo) e para o
    motor, que a grava em cada lote. */
-(typeof globalThis !== 'undefined' ? globalThis : this).FPATMOVFIN_VERSAO = '0.1.71';
+(typeof globalThis !== 'undefined' ? globalThis : this).FPATMOVFIN_VERSAO = '0.1.78';
 
 /* ====== src/contrato-telas.js ====== */
 /* =====================================================================
@@ -3431,6 +3431,11 @@
           periodos: i.dados.periodos, docLegal: i.dados.docLegal,
           justificativa: i.dados.justificativa, linhasPlanilha: i.dados.linhasPlanilha,
           avisosDaConferencia: i.dados.avisos || [],
+          /* Com que evento o motor dispensou cada aviso do SIAPE.
+             Sem isso no arquivo baixado, so da para ver QUE houve
+             aviso, nao por onde ele saiu - e foi essa a pergunta
+             que travou tres lotes em producao. */
+          avisosDoSistema: i.avisosDoSistema || [],
           telasPercorridas: i.telas, evidencia: i.evidencia,
           textoConfirmacao: i.textoConfirmacao,
           comprovante: i.comprovante || [], telaFinal: i.telaFinal || '',
